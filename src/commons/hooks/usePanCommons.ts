@@ -60,6 +60,12 @@ export const usePanCommons = (options: PanCommmonOptions) => {
 
   const { onSwipe, onGestureEnd, onOverPanning } = userCallbacks;
 
+  // onOverPanning is documented as a worklet callback, so keep direct UI-runtime
+  // invocation for worklets while marshalling plain JS functions via scheduleOnRN.
+  const isOverPanningWorklet = Boolean(
+    (onOverPanning as { __workletHash?: unknown } | undefined)?.__workletHash
+  );
+
   const time = useSharedValue<number>(0);
   const position = useVector(0, 0);
   const gestureEnd = useSharedValue<number>(0); // Gimmick value to trigger onGestureEnd callback
@@ -100,7 +106,11 @@ export const usePanCommons = (options: PanCommmonOptions) => {
     if ((exceedX > 0 || exceedY > 0) && onOverPanning) {
       const ex = Math.sign(toX) * exceedX;
       const ey = Math.sign(toY) * exceedY;
-      onOverPanning(ex, ey);
+      if (isOverPanningWorklet) {
+        onOverPanning(ex, ey);
+      } else {
+        scheduleOnRN(onOverPanning, ex, ey);
+      }
     }
 
     // Simplify both free and clamp pan modes in one condition due to their similarity
@@ -145,7 +155,7 @@ export const usePanCommons = (options: PanCommmonOptions) => {
       });
 
       if (direction !== undefined) {
-        onSwipe(direction, e);
+        scheduleOnRN(onSwipe, direction, e);
         return;
       }
     }
