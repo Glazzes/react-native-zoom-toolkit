@@ -69,7 +69,7 @@ export type GalleryProps<T = unknown> = {
   Omit<TapGestureCallbacks, 'onTap'>;
 
 export interface GalleryRefType {
-  setIndex: (index: number) => void;
+  setIndex: (index: number, animate?: boolean | TimingConfig) => void;
   reset: (animate: boolean | undefined) => void;
   getState: () => CommonZoomState<number>;
 }

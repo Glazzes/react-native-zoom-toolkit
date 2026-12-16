@@ -152,4 +152,40 @@ describe('Gallery Gesture Tests', () => {
     expect(onGestureEnd).toHaveBeenCalledTimes(timesCalled * 2);
     expect(ref.current?.getState().scale).toBe(expectedScale);
   });
+
+  type SetIndexData = {
+    title: string;
+    animate?: boolean | { duration: number };
+    scrolls: boolean;
+  };
+
+  it.each<SetIndexData>([
+    { title: 'should jump to the item by default', scrolls: false },
+    {
+      title: 'should scroll to the item when animate is true',
+      animate: true,
+      scrolls: true,
+    },
+    {
+      title: 'should scroll to the item with a timing config',
+      animate: { duration: 100 },
+      scrolls: true,
+    },
+  ])('$title', ({ animate, scrolls }) => {
+    const ref = React.createRef<GalleryRefType>();
+    const onScroll = jest.fn();
+    const onIndexChange = jest.fn();
+    renderGallery({ ref, onScroll, onIndexChange });
+    onScroll.mockClear();
+
+    act(() => {
+      ref.current?.setIndex(1, animate);
+      jest.runAllTimers();
+    });
+
+    const positions = onScroll.mock.calls.map(([scroll]) => scroll as number);
+    expect(positions.at(-1)).toBe(100);
+    expect(positions.some((value) => value > 0 && value < 100)).toBe(scrolls);
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+  });
 });

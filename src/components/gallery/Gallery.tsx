@@ -13,7 +13,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { getMaxScale } from '../../commons/utils/getMaxScale';
 import { getScrollPosition } from '../../commons/utils/getScrollPosition';
-import type { CommonZoomState } from '../../commons/types';
+import type { CommonZoomState, TimingConfig } from '../../commons/types';
 
 import { GalleryContext } from './context';
 import GalleryGestureHandler from './GalleryGestureHandler';
@@ -68,6 +68,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
     rootSize,
     rootChildSize,
     scroll,
+    isScrolling,
     translate,
     scale,
     hasZoomed,
@@ -188,15 +189,25 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
   );
 
   // Reference handling
-  function setIndex(index: number) {
+  function setIndex(index: number, animate: boolean | TimingConfig = false) {
     const clampedIndex = clamp(index, 0, data.length - 1);
     activeIndex.value = clampedIndex;
 
-    scroll.value = getScrollPosition({
+    const toScroll = getScrollPosition({
       index: clampedIndex,
       itemSize: itemSize.value,
       gap,
     });
+
+    if (animate === false) {
+      scroll.value = toScroll;
+    } else {
+      const config = animate === true ? snapTimingConfig : animate;
+      isScrolling.value = true;
+      scroll.value = withTiming(toScroll, config, (finished) => {
+        if (finished) isScrolling.value = false;
+      });
+    }
 
     scale.value = 1;
     translate.x.value = 0;
