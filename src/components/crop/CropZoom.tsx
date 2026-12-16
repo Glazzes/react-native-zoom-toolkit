@@ -88,7 +88,7 @@ const CropZoom: React.FC<CropZoomPropsWithRef> = (props) => {
     );
 
     return userMaxScale ?? scaleValue;
-  }, [childSize, userMaxScale, resolution]);
+  });
 
   useDerivedValue(() => {
     const size = getCropRotatedSize({
@@ -111,7 +111,7 @@ const CropZoom: React.FC<CropZoomPropsWithRef> = (props) => {
     gestureSize.height.value = finalSize;
     childSize.width.value = withTiming(size.width);
     childSize.height.value = withTiming(size.height);
-  }, [rootSize, cropSize, resolution, childSize, sizeAngle]);
+  });
 
   useDerivedValue(() => {
     onUpdate?.({
@@ -131,7 +131,7 @@ const CropZoom: React.FC<CropZoomPropsWithRef> = (props) => {
       rotateX: rotate.x.value,
       rotateY: rotate.y.value,
     });
-  }, [rootSize, childSize, maxScale, translate, scale, rotation, rotate]);
+  });
 
   const boundsFn: BoundsFuction = (optionalScale) => {
     'worklet';
@@ -230,7 +230,7 @@ const CropZoom: React.FC<CropZoomPropsWithRef> = (props) => {
         { scale: scale.value },
       ],
     };
-  }, [gestureSize, translate, scale]);
+  });
 
   const childStyle = useAnimatedStyle(() => {
     return {
@@ -245,7 +245,7 @@ const CropZoom: React.FC<CropZoomPropsWithRef> = (props) => {
         { rotateY: `${rotate.y.value}rad` },
       ],
     };
-  }, [childSize, translate, scale, rotation, rotate]);
+  });
 
   // Reference handling section
   const resetTo = (st: CropZoomTransformState, animate: boolean = true) => {

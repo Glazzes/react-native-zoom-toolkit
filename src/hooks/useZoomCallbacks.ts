@@ -53,7 +53,6 @@ export default function useZoomCallbacks<
         hasReachedMaxScale.value = true;
         scheduleOnRN(options.onMaxScaleReached, options.state.maxScale.value);
       }
-    },
-    [options.state]
+    }
   );
 }

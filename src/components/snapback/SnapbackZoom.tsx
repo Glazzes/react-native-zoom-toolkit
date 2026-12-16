@@ -74,7 +74,7 @@ const SnapbackZoom: React.FC<SnapBackZoomProps> = ({
       height: containerSize.height.value,
       scale: scale.value,
     });
-  }, [resizeConfig, containerSize, scale]);
+  });
 
   useDerivedValue(() => {
     const state: SnapbackZoomState<number> = {
@@ -99,7 +99,7 @@ const SnapbackZoom: React.FC<SnapBackZoomProps> = ({
     }
 
     onUpdate?.(state);
-  }, [containerSize, position, childrenSize, resizeConfig, translate, scale]);
+  });
 
   const pinch = Gesture.Pinch()
     .withTestId('pinch')
@@ -194,15 +194,12 @@ const SnapbackZoom: React.FC<SnapBackZoomProps> = ({
     .runOnJS(true)
     .onStart((e) => onLongPress?.(e));
 
-  const containerStyle = useAnimatedStyle(
-    () => ({
-      width: resizeConfig?.size.width,
-      height: resizeConfig?.size.height,
-      justifyContent: 'center',
-      alignItems: 'center',
-    }),
-    [resizeConfig]
-  );
+  const containerStyle = useAnimatedStyle(() => ({
+    width: resizeConfig?.size.width,
+    height: resizeConfig?.size.height,
+    justifyContent: 'center',
+    alignItems: 'center',
+  }));
 
   const childStyle = useAnimatedStyle(() => {
     const { width, height, deltaX, deltaY } = childrenSize.value;
@@ -216,7 +213,7 @@ const SnapbackZoom: React.FC<SnapBackZoomProps> = ({
         { scale: scale.value },
       ],
     };
-  }, [childrenSize, translate, scale]);
+  });
 
   const composedTapGesture = Gesture.Exclusive(doubleTap, tap, longPress);
 

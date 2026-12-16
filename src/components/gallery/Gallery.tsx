@@ -79,7 +79,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
 
   const itemSize = useDerivedValue(() => {
     return vertical ? rootSize.height.value : rootSize.width.value;
-  }, [vertical, rootSize]);
+  });
 
   const maxScale = useDerivedValue(() => {
     if (typeof userMaxScale === 'object') {
@@ -97,7 +97,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
     }
 
     return userMaxScale;
-  }, [userMaxScale, activeIndex, rootChildSize]);
+  });
 
   const measureRoot = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -112,15 +112,12 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
     scroll.set(scrollPosition);
   };
 
-  const animatedStyles = useAnimatedStyle(
-    () => ({
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      overflow: overflow.value,
-    }),
-    [overflow]
-  );
+  const animatedStyles = useAnimatedStyle(() => ({
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    overflow: overflow.value,
+  }));
 
   useDerivedValue(() => {
     onUpdate?.({
@@ -137,7 +134,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
         height: rootChildSize.height.value,
       },
     });
-  }, [rootSize, rootChildSize, maxScale, translate, scale]);
+  });
 
   useAnimatedReaction(
     () => ({ scroll: scroll.value, itemSize: itemSize.value }),
@@ -145,8 +142,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
       const scrollableItems = data.length - 1;
       const totalGap = gap * scrollableItems;
       onScroll?.(value.scroll, scrollableItems * value.itemSize + totalGap);
-    },
-    [scroll, itemSize]
+    }
   );
 
   useAnimatedReaction(
@@ -154,8 +150,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
     (value) => {
       onIndexChange && scheduleOnRN(onIndexChange, value);
       scheduleOnRN(setScrollIndex, value);
-    },
-    [activeIndex]
+    }
   );
 
   useAnimatedReaction(
@@ -169,8 +164,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
         itemSize: value.vertical ? value.size.height : value.size.width,
         gap,
       });
-    },
-    [vertical, rootSize]
+    }
   );
 
   useAnimatedReaction(
@@ -183,8 +177,7 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
         hasZoomed.value = false;
         onZoomEnd && scheduleOnRN(onZoomEnd, activeIndex.value);
       }
-    },
-    [scale]
+    }
   );
 
   // Reference handling

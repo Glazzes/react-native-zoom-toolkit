@@ -68,20 +68,17 @@ const GalleryItem = ({
         { scale: innerScale.value },
       ],
     };
-  }, [innerTranslate, innerScale]);
+  });
 
-  const animatedRootStyles = useAnimatedStyle(
-    () => ({
-      width: '100%',
-      height: '100%',
-      justifyContent: 'center',
-      alignItems: 'center',
-      position: 'absolute',
-      overflow: overflow.value,
-      opacity: activeIndex.value !== index && hideAdjacentItems.value ? 0 : 1,
-    }),
-    [overflow, activeIndex, index, hideAdjacentItems]
-  );
+  const animatedRootStyles = useAnimatedStyle(() => ({
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    overflow: overflow.value,
+    opacity: activeIndex.value !== index && hideAdjacentItems.value ? 0 : 1,
+  }));
 
   // @ts-ignore
   const transitionStyle = useAnimatedStyle(() => {
@@ -128,8 +125,7 @@ const GalleryItem = ({
       innerTranslate.x.value = current.translate.x;
       innerTranslate.y.value = current.translate.y;
       innerScale.value = current.scale;
-    },
-    [activeIndex, translate, scale]
+    }
   );
 
   useAnimatedReaction(
@@ -143,8 +139,7 @@ const GalleryItem = ({
         innerTranslate.y.value = 0;
         innerScale.value = 1;
       }
-    },
-    [activeIndex, innerSize]
+    }
   );
 
   return (

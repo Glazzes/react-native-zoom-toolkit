@@ -116,7 +116,7 @@ export const useTransformationState = <T extends ComponentSelection>(
       { translateY: translate.y.value },
       { matrix },
     ];
-  }, [translate, scale, rotation, rotate]);
+  });
 
   const createSharedState = (): StateSelection<T, SharedValue<number>> => {
     // @ts-ignore

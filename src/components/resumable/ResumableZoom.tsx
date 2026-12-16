@@ -81,7 +81,7 @@ const ResumableZoom: React.FC<ResumableZoomPropsWithRef> = (props) => {
     }
 
     return userMaxScale;
-  }, [userMaxScale, childSize]);
+  });
 
   useDerivedValue(() => {
     extendedSize.width.value = extendGestures
@@ -91,7 +91,7 @@ const ResumableZoom: React.FC<ResumableZoomPropsWithRef> = (props) => {
     extendedSize.height.value = extendGestures
       ? Math.max(rootSize.height.value, childSize.height.value)
       : childSize.height.value;
-  }, [extendGestures, rootSize, childSize]);
+  });
 
   const boundsFn: BoundsFuction = (optionalScale) => {
     'worklet';
@@ -127,7 +127,7 @@ const ResumableZoom: React.FC<ResumableZoomPropsWithRef> = (props) => {
       translateY: translate.y.value,
       scale: scale.value,
     });
-  }, [rootSize, childSize, translate, maxScale, scale]);
+  });
 
   const {
     gesturesEnabled,
@@ -247,7 +247,7 @@ const ResumableZoom: React.FC<ResumableZoomPropsWithRef> = (props) => {
         { scale: scale.value },
       ],
     };
-  }, [extendedSize, translate, scale]);
+  });
 
   const getState = (): CommonZoomState<number> => {
     return {

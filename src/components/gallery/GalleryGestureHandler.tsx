@@ -240,8 +240,7 @@ const GalleryGestureHandler = ({
           released: val.released,
           velocityY: val.velocityY,
         });
-    },
-    [translate, isPullingVertical, pullReleased, velocityY]
+    }
   );
 
   useAnimatedReaction(
@@ -249,8 +248,7 @@ const GalleryGestureHandler = ({
       width: rootSize.width.value,
       height: rootSize.height.value,
     }),
-    () => reset(0, 0, minScale, false),
-    [rootSize]
+    () => reset(0, 0, minScale, false)
   );
 
   const onGestureEndWrapper = () => {
@@ -513,7 +511,7 @@ const GalleryGestureHandler = ({
         { scale: scale.value },
       ],
     };
-  }, [rootSize, rootChildSize, translate, scale]);
+  });
 
   const composedTaps = Gesture.Exclusive(doubleTap, tap, longPress);
   const composed = Gesture.Race(pan, pinch, composedTaps);
