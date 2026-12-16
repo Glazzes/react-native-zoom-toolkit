@@ -30,7 +30,7 @@ export type Size<T> = {
 
 export type SwipeDirection = 'up' | 'down' | 'left' | 'right';
 export type PanMode = 'clamp' | 'free' | 'friction';
-export type ScaleMode = 'clamp' | 'bounce';
+export type ScaleMode = 'clamp' | 'bounce' | 'free';
 export type PinchMode = 'clamp' | 'free';
 
 export type CommonTransformState<T> = {

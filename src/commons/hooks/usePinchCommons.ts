@@ -77,7 +77,7 @@ export const usePinchCommons = (options: PinchOptions) => {
 
   const [gesturesEnabled, setGesturesEnabled] = useState<boolean>(true);
   const switchGesturesState = (value: boolean) => {
-    if (scaleMode !== 'bounce') return;
+    if (scaleClamp) return;
     setGesturesEnabled(value);
   };
 
@@ -202,9 +202,14 @@ export const usePinchCommons = (options: PinchOptions) => {
       scheduleOnRN(userCallbacks.onPinchEnd, e);
     }
 
-    const toScale = clamp(scale.value, minScale, maxScale.value);
+    const toScale =
+      scaleMode === 'free'
+        ? Math.max(scale.value, minScale)
+        : clamp(scale.value, minScale, maxScale.value);
     const deltaY =
-      !scaleClamp && allowPinchPanning && scale.value > maxScale.value
+      scaleMode === 'bounce' &&
+      allowPinchPanning &&
+      scale.value > maxScale.value
         ? (currentFocal.y.value - initialFocal.y.value) / 2
         : 0;
 

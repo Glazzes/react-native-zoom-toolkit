@@ -122,9 +122,9 @@ enclosing it, possible values are:
 
 ### scaleMode
 
-| Type                  | Default    |
-| --------------------- | ---------- |
-| `'clamp' \| 'bounce'` | `'bounce'` |
+| Type                            | Default    |
+| ------------------------------- | ---------- |
+| `'clamp' \| 'bounce' \| 'free'` | `'bounce'` |
 
 Determine how your component must behave when the pinch gesture's scale value exceeds boundaries
 defined by `minScale` and `maxScale` properties, possible values are:
@@ -132,6 +132,8 @@ defined by `minScale` and `maxScale` properties, possible values are:
 - `clamp` keeps the scale whithin the already mentioned scale boundaries.
 - `bounce` lets the user scale above and below the scale boundary values, at the end of the pinch gesture
   the scale value animates back to `minScale` or `maxScale` respectively.
+- `free` lets the user scale above `maxScale` and keeps the scale where the pinch gesture ends, below `minScale`
+  it animates back to `minScale` as `bounce` does. `maxScale` is still the scale a double tap zooms to.
 
 ### allowPinchPanning
 
