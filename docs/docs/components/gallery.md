@@ -486,14 +486,20 @@ Request internal transformation values of the current item at the moment of the 
 
 ### setIndex
 
-Jump to the item at the given index.
+Jump or scroll to the item at the given index.
 
-- type definition: `(index: number) => void`
+- type definition: `(index: number, animate?: boolean | object) => void`
 - parameter information
 
-| Name  | Type     | Description                         |
-| ----- | -------- | ----------------------------------- |
-| index | `number` | Index of the item to transition to. |
+| Name    | Type                | Description                                                                                                                                                                                                                        |
+| ------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| index   | `number`            | Index of the item to transition to.                                                                                                                                                                                                |
+| animate | `boolean \| object` | `false` (default) jumps to the item, `true` scrolls to it with `snapTimingConfig`, a [timingConfig](https://docs.swmansion.com/react-native-reanimated/docs/animations/withTiming/#config-) object scrolls to it with that config. |
+
+::: tip Tip
+Items further than half of `windowSize` from the given index are not rendered while the gallery scrolls, so
+animate is best suited for moving to nearby items, like previous and next buttons do.
+:::
 
 ### reset
 
