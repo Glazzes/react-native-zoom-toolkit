@@ -26,7 +26,7 @@ import type {
   ResumableZoomProps,
   ResumableZoomRefType,
 } from '../../components/resumable/types';
-import type { PanMode, Size } from '../../commons/types';
+import type { PanMode, ScaleMode, Size } from '../../commons/types';
 
 type ResumableZoomPropsWithRef = ResumableZoomProps & {
   ref?: React.ForwardedRef<ResumableZoomRefType>;
@@ -247,4 +247,48 @@ describe('ResumableZoom Gesture Tests', () => {
 
     expect(ref.current?.getState().translateX).toBe(boundary);
   });
+
+  type ScaleModeDataset = {
+    scaleMode: ScaleMode;
+    pinchScale: number;
+    finalScale: number;
+  };
+
+  it.each<ScaleModeDataset>([
+    { scaleMode: 'clamp', pinchScale: 8, finalScale: 4 },
+    { scaleMode: 'bounce', pinchScale: 8, finalScale: 4 },
+    { scaleMode: 'free', pinchScale: 8, finalScale: 8 },
+    { scaleMode: 'clamp', pinchScale: 0.5, finalScale: 1 },
+    { scaleMode: 'bounce', pinchScale: 0.5, finalScale: 1 },
+    { scaleMode: 'free', pinchScale: 0.5, finalScale: 1 },
+  ])(
+    'should end a pinch to $pinchScale at $finalScale when scaleMode is $scaleMode',
+    ({ scaleMode, pinchScale, finalScale }) => {
+      const ref = React.createRef<ResumableZoomRefType>();
+
+      renderResumableZoom({
+        ref,
+        scaleMode,
+        maxScale: 4,
+        children: <View style={{ ...childResolution }} />,
+      });
+
+      act(() => {
+        fireGestureHandler<PinchGesture>(getByGestureTestId('pinch'), [
+          {
+            state: State.BEGAN,
+            focalX: childResolution.width / 2,
+            focalY: childResolution.height / 2,
+          },
+          { state: State.ACTIVE, scale: 1 },
+          { state: State.ACTIVE, scale: pinchScale },
+          { state: State.END, scale: pinchScale },
+        ]);
+
+        jest.runAllTimers();
+      });
+
+      expect(ref.current?.getState().scale).toBe(finalScale);
+    }
+  );
 });

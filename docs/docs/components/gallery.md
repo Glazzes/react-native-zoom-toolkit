@@ -250,9 +250,9 @@ Allow the items of gallery to overflow the container during a pinch gesture.
 
 ### scaleMode
 
-| Type                  | Default    |
-| --------------------- | ---------- |
-| `'clamp' \| 'bounce'` | `'bounce'` |
+| Type                            | Default    |
+| ------------------------------- | ---------- |
+| `'clamp' \| 'bounce' \| 'free'` | `'bounce'` |
 
 Determine how your component must behave when the pinch gesture's scale value exceeds boundaries
 defined by the minimum scale (1) and `maxScale` property, possible values are:
@@ -260,6 +260,8 @@ defined by the minimum scale (1) and `maxScale` property, possible values are:
 - `clamp` keeps the scale whithin the already mentioned scale boundaries.
 - `bounce` lets the user scale above and below the scale boundary values, at the end of the pinch gesture
   the scale value animates back to 1 or `maxScale` respectively.
+- `free` lets the user scale above `maxScale` and keeps the scale where the pinch gesture ends, below 1
+  it animates back to 1 as `bounce` does. `maxScale` is still the scale a double tap zooms to.
 
 ### allowPinchPanning
 
