@@ -506,6 +506,19 @@ Reset all transformations to their initial state.
 | --------- | ---------------------- | ------------------------------------------------------------- |
 | `animate` | `boolean \| undefined` | Whether to animate the transition or not, defaults to `true`. |
 
+### setTransformState
+
+Assign the transformation values of the current item, if the state you have provided is considered
+to be not achievable by the item's boundaries, it'll be approximated to the closest valid state.
+
+- type definition: `(state: CommonTransformState<number>, animate?: boolean) => void`
+- parameter information
+
+| Name      | Type                                                    | Description                                                   |
+| --------- | ------------------------------------------------------- | ------------------------------------------------------------- |
+| `state`   | [CommonTransformState\<number\>](#commontransformstate) | Transformation values to assign to the current item.          |
+| `animate` | `boolean \| undefined`                                  | Whether to animate the transition or not, defaults to `true`. |
+
 ## Type Definitions
 
 ### CommonZoomState
@@ -518,6 +531,14 @@ Reset all transformations to their initial state.
 | `translateX`    | `number`       | Current translateX transformation value.           |
 | `translateY`    | `number`       | Current translateY transformation value.           |
 | `scale`         | `number`       | Current scale transformation value.                |
+
+### CommonTransformState
+
+| Property     | Type     | Description                      |
+| ------------ | -------- | -------------------------------- |
+| `translateX` | `number` | TranslateX transformation value. |
+| `translateY` | `number` | TranslateY transformation value. |
+| `scale`      | `number` | Scale transformation value.      |
 
 ### GalleryTransitionState
 

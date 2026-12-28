@@ -13,7 +13,10 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { getMaxScale } from '../../commons/utils/getMaxScale';
 import { getScrollPosition } from '../../commons/utils/getScrollPosition';
-import type { CommonZoomState } from '../../commons/types';
+import type {
+  CommonTransformState,
+  CommonZoomState,
+} from '../../commons/types';
 
 import { GalleryContext } from './context';
 import GalleryGestureHandler from './GalleryGestureHandler';
@@ -226,10 +229,33 @@ const Gallery = <T,>(props: GalleryPropsWithRef<T>) => {
     scale.value = animate ? withTiming(1) : 1;
   }
 
+  function setTransformState(
+    state: CommonTransformState<number>,
+    animate = true
+  ) {
+    const toScale = clamp(state.scale, 1, maxScale.value);
+    const boundX =
+      Math.max(0, rootChildSize.width.value * toScale - rootSize.width.value) /
+      2;
+    const boundY =
+      Math.max(
+        0,
+        rootChildSize.height.value * toScale - rootSize.height.value
+      ) / 2;
+
+    const toX = clamp(state.translateX, -1 * boundX, boundX);
+    const toY = clamp(state.translateY, -1 * boundY, boundY);
+
+    translate.x.value = animate ? withTiming(toX) : toX;
+    translate.y.value = animate ? withTiming(toY) : toY;
+    scale.value = animate ? withTiming(toScale) : toScale;
+  }
+
   useImperativeHandle(reference, () => ({
     setIndex,
     reset,
     getState: getState,
+    setTransformState,
   }));
 
   return (
