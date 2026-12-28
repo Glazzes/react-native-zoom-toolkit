@@ -1,5 +1,6 @@
 import type { ViewStyle } from 'react-native';
 import type {
+  CommonTransformState,
   CommonZoomState,
   LongPressEvent,
   PanGestureCallbacks,
@@ -72,4 +73,8 @@ export interface GalleryRefType {
   setIndex: (index: number) => void;
   reset: (animate: boolean | undefined) => void;
   getState: () => CommonZoomState<number>;
+  setTransformState: (
+    state: CommonTransformState<number>,
+    animate?: boolean
+  ) => void;
 }
