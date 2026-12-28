@@ -76,6 +76,19 @@ describe('Gallery Gesture Tests', () => {
     expect(onGestureEnd).toHaveReturnedTimes(1);
   });
 
+  it.each([
+    { title: 'without', onLongPress: undefined, enabled: false },
+    { title: 'with', onLongPress: jest.fn(), enabled: true },
+  ])(
+    'should set long press gesture enabled=$enabled $title onLongPress',
+    ({ onLongPress, enabled }) => {
+      renderGallery({ onLongPress });
+
+      const longPress = getByGestureTestId('longPress') as LongPressGesture;
+      expect(longPress.config.enabled).toBe(enabled);
+    }
+  );
+
   type TapData = {
     title: string;
     coordinates: Vector<number>;

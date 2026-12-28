@@ -491,9 +491,12 @@ const GalleryGestureHandler = ({
     .onStart(onDoubleTapStart)
     .onEnd(onDoubleTapEnd);
 
+  // Only recognized with a callback: with nothing to run it would just compete
+  // with the pan, and on macOS it begins on mouse down and keeps the pan from
+  // starting.
   const longPress = Gesture.LongPress()
     .withTestId('longPress')
-    .enabled(gesturesEnabled)
+    .enabled(gesturesEnabled && onLongPress !== undefined)
     .minDuration(longPressDuration)
     .runOnJS(true)
     .onStart((e) => onLongPress?.(e, activeIndex.value));

@@ -397,7 +397,7 @@ Minimum time expressed in milliseconds required to trigger the long press gestur
 | ----------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
 | `(e: LongPressEvent, index: number) => void` | `undefined` | see [long press gesture event data](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/long-press-gesture/#event-data) |
 
-Callback triggered as soon as the long press gesture starts.
+Callback triggered as soon as the long press gesture starts. The long press gesture is only recognized when this callback is set.
 
 ### onUpdate
 
